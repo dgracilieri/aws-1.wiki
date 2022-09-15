@@ -267,3 +267,7 @@ En este laboratorio, interconectaremos nuestras VPC NP1 y NP2 y ejecutaremos una
 [Evaluacion de Politicas de IAM](https://catalog.us-east-1.prod.workshops.aws/workshops/6dc3124a-6bd4-46eb-b5c4-be438a82ba3d/en-US)
 
 [Workshops VPC Peering](https://catalog.workshops.aws/networking/en-US/intermediate/6-vpc-peering/20-vpc-peering-request)
+
+[Overview de los distintos tipos de firewall de AWS](https://www.youtube.com/watch?v=LEWiheGnfXI&t=3081s)
+
+[VPN Profundización de conceptos](https://www.youtube.com/watch?v=v_JZCZo7D18)
