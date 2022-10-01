@@ -1,7 +1,7 @@
 #  Día 5
-# 1.1. Docker 
+# 1.1. Laboratorio Docker 
 
-## Descargar una imagen
+**Descargar una imagen**
 docker pull
 
 ##  Compilar imagen a partir del Dockerfile.
