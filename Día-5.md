@@ -53,109 +53,211 @@ Habilitación del servicio de docker.
 
 `sudo systemctl start docker`
 ## Comandos Básicos
-## Descargar una imagen
-docker pull
-##  Compilar imagen a partir del Dockerfile.
-docker build -t nginx-rocky .
-##  Ver la imagen creada.
-docker images
-## Ver docker
-docker ps
-docker ps -a
-## Ejecutar un contenedor.
-docker run -d -it --name centos01 centos
-## Ejecutar comandos dentro de un docker.
-docker exec -it centos01 /bin/bash
-docker exec -it centos001 bash -c "ping 172.19.0.2"
-docker exec -it centos01 ls /
-## Parar un contenedor
-docker stop centos01
-## Iniciar un contenedor 
-docker start centos01
-## Reiniciar un contenedor
-docker restart centos01
-## Ver la información de un contenedor
-docker inspect centos01
-## Información del servicio de Docker.
-docker info
-## Listar volumenes creados
-docker volume ls
-## Crear un volumen
-docker volume create docker
-## Eliminar un volumen
-docker volume rm docker
-## Creación contenedor con MySql
-docker run -d --name mysql01 -e MYSQL_ROOT_PASSWORD=1234567890 -p 3306:3306  mysql 
-docker exec -it mysql01 mysql -u root -p
-show databases;
-create database docker;
-show databases;
-## Eliminar contenedor MySql
-docker rm -f mysql01
-docker run -d --name mysql01 -e MYSQL_ROOT_PASSWORD=1234567890 -p 3306:3306  mysql 
-show databases;
-## Volumenes de host
-docker rm -f mysql01
-mkdir mysql
-docker run -d --name mysql01 -e MYSQL_ROOT_PASSWORD=1234567890 -v /root/docker/volumenes/mysql:/var/lib/mysql -p 3306:3306  mysql
-docker exec -it mysql01 mysql -u root -p
-show databases;
-create database docker;
-show databases;
-quit;
-docker rm -f mysql01
-## Volúmenes de Anonymous
-## Elimina todos los contenedores --- Cuidado :(
-docker rm -fv $(docker ps -aq)
-docker run -d --name mysql01 -e MYSQL_ROOT_PASSWORD=1234567890 -v /var/lib/mysql -p 3306:3306  mysql
-docker exec -it mysql01 mysql -u root -p
-docker rm -f mysql01
-## Volúmenes nombre dos.
-docker volume create docker
-docker run -d --name mysql01 -e MYSQL_ROOT_PASSWORD=1234567890 -v docker:/var/lib/mysql -p 3306:3306  mysql
-docker exec -it mysql01 mysql -u root -p
-show databases;
-create database docker;
-show databases;
-quit;
-docker rm -f mysql01
-## Compartir Volúmenes entre contenedores. Hora - Nginx
-docker build -t hora .
-docker images
-docker volume create share
-docker volume ls
-docker run -d -v share:/opt --name hora hora
-docker exec -it hora /bin/bash
-docker run -d --name nginx -v share:/usr/share/nginx/html -p 8080:80 nginx
-docker exec -it nginx /bin/bash
-## Volumenes dangling
-docker volume rm $(docker volume ls -f dangling=true -q)
-## DOCKER NETWORK
-## Listar las redes 
-docker network ls
-## Crear una Red
-docker network create net01
-## Eliminar una Red
-docker network rm net01
-## Crear una Red especificando algunos parametros
-docker network create --driver=bridge --subnet=192.19.0.0/24 net01 
-## Inspeccionando una Red.
-docker network inspect net01
-## Crear un contenedor a una red especifica.
-docker run -it -d --name centos02 centos
-docker run -it -d --name centos03 centos
-docker exec -it centos02 ping ip-contenedor
-docker run -it -d --name  centos02 --network net01 centos
-docker inspect centos02
-## Conectar un contenedor a una red especifica.
-docker exec -it centos02 ping ip-contenedor
-docker network connect net01 centos02
-docker exec -it centos02 ping centos03
-docker exec -it centos03 ping centos02
-## Desconectar un contenedor a una red específica.
-docker network disconnect net01 centos02
-docker exec -it centos02 ping centos03
-docker exec -it centos03 ping centos02
+* Descargar una imagen
+
+`docker pull`
+
+* Compilar imagen a partir del Dockerfile.
+
+`docker build -t nginx-rocky .`
+
+* Ver la imagen creada.
+
+`docker images`
+
+* Ver docker
+
+`docker ps`
+
+`docker ps -a`
+
+* Ejecutar un contenedor.
+
+`docker run -d -it --name centos01 centos`
+
+* Ejecutar comandos dentro de un docker.
+
+`docker exec -it centos01 /bin/bash`
+
+`docker exec -it centos001 bash -c "ping 172.19.0.2"`
+
+`docker exec -it centos01 ls /`
+
+* Parar un contenedor
+
+`docker stop centos01`
+
+`Iniciar un contenedor` 
+
+`docker start centos01`
+
+* Reiniciar un contenedor
+
+`docker restart centos01`
+
+* Ver la información de un contenedor
+
+`docker inspect centos01`
+
+* Información del servicio de Docker.
+
+`docker info`
+
+* Listar volúmenes creados
+
+`docker volume ls`
+
+* Crear un volumen
+
+`docker volume create docker`
+
+* Eliminar un volumen
+
+`docker volume rm docker`
+
+* Creación contenedor con MySql
+
+`docker run -d --name mysql01 -e MYSQL_ROOT_PASSWORD=1234567890 -p 3306:3306  mysql` 
+
+`docker exec -it mysql01 mysql -u root -p`
+
+`show databases;`
+
+`create database docker;`
+
+`show databases;`
+
+* Eliminar contenedor MySql
+
+`docker rm -f mysql01`
+
+`docker run -d --name mysql01 -e MYSQL_ROOT_PASSWORD=1234567890 -p 3306:3306  mysql `
+
+`show databases;`
+
+* Volúmenes de host
+
+`docker rm -f mysql01`
+
+`mkdir mysql`
+
+`docker run -d --name mysql01 -e MYSQL_ROOT_PASSWORD=1234567890 -v /root/docker/volumenes/mysql:/var/lib/mysql -p 3306:3306  mysql`
+
+`docker exec -it mysql01 mysql -u root -p`
+
+`show databases;`
+
+`create database docker;`
+
+`show databases;`
+
+`quit;`
+
+`docker rm -f mysql01`
+
+* Volúmenes de Anonymous
+* Elimina todos los contenedores --- Cuidado :(
+
+`docker rm -fv $(docker ps -aq)`
+
+`docker run -d --name mysql01 -e MYSQL_ROOT_PASSWORD=1234567890 -v /var/lib/mysql -p 3306:3306  mysql`
+
+`docker exec -it mysql01 mysql -u root -p`
+
+`docker rm -f mysql01`
+
+* Volúmenes nombre dos.
+
+`docker volume create docker`
+
+`docker run -d --name mysql01 -e MYSQL_ROOT_PASSWORD=1234567890 -v docker:/var/lib/mysql -p 3306:3306  mysql`
+
+`docker exec -it mysql01 mysql -u root -p`
+
+`show databases;`
+
+`create database docker;`
+
+`show databases;`
+
+`quit;`
+
+`docker rm -f mysql01`
+
+* Compartir Volúmenes entre contenedores. Hora - Nginx
+
+`docker build -t hora .`
+
+`docker images`
+
+`docker volume create share`
+
+`docker volume ls`
+
+`docker run -d -v share:/opt --name hora hora`
+
+`docker exec -it hora /bin/bash`
+
+`docker run -d --name nginx -v share:/usr/share/nginx/html -p 8080:80 nginx`
+
+`docker exec -it nginx /bin/bash`
+
+* Volúmenes dangling
+
+`docker volume rm $(docker volume ls -f dangling=true -q)`
+
+
+* DOCKER NETWORK
+* Listar las redes 
+
+`docker network ls`
+
+* Crear una Red
+
+`docker network create net01`
+
+* Eliminar una Red
+
+`docker network rm net01`
+
+* Crear una Red especificando algunos parámetros
+
+`docker network create --driver=bridge --subnet=192.19.0.0/24 net01 `
+
+* Inspeccionando una Red.
+
+`docker network inspect net01`
+
+* Crear un contenedor a una red específica.
+
+`docker run -it -d --name centos02 centos`
+
+`docker run -it -d --name centos03 centos`
+
+`docker exec -it centos02 ping ip-contenedor`
+
+`docker run -it -d --name  centos02 --network net01 centos`
+
+`docker inspect centos02`
+
+* Conectar un contenedor a una red específica.
+
+`docker exec -it centos02 ping ip-contenedor`
+
+`docker network connect net01 centos02`
+
+`docker exec -it centos02 ping centos03`
+
+`docker exec -it centos03 ping centos02`
+
+* Desconectar un contenedor a una red específica.
+
+`docker network disconnect net01 centos02`
+
+`docker exec -it centos02 ping centos03`
+
+`docker exec -it centos03 ping centos02`
+
 #Lab entre varios contenedores.
 Imagen.
 docker run -dit --network host --name app nginx
