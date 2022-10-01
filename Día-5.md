@@ -121,14 +121,42 @@ network:
 [Instalacion Ubuntu Server](https://www.youtube.com/watch?v=Rfpas4n_0DE)
 * Instalación de Docker.
 Desinstalación de versiones antiguas de docker del sistema operativo.
+
 `sudo apt-get remove docker docker-engine docker.io containerd runc`
+
 Actualización de los repositorios del sistema operativo e instalación de dependencias necesarias.
-`sudo apt-get remove docker docker-engine docker.io containerd runc
 
-- Actualización de los repositorios del sistema operativo e instalación de dependencias necesarias.
+`sudo apt-get remove docker`
 
-sudo apt-get update 
-sudo apt-get install ca-certificates curl gnupg lsb-release`
+`docker-engine docker.io containerd runc`
+
+Actualización de los repositorios del sistema operativo e instalación de dependencias necesarias.
+
+`sudo apt-get update` 
+`sudo apt-get install ca-certificates curl gnupg lsb-release`
+
+Agregamos la Key del repositorio de docker para ubuntu.
+
+`sudo mkdir -p /etc/apt/keyrings curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg
+
+--dearmor -o /etc/apt/keyrings/docker.gpg`
+
+Agregamos el repositorio.
+
+`echo \ "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
+
+$(lsb_release -cs) stable" | sudo tee
+
+/etc/apt/sources.list.d/docker.list > /dev/null`
+
+Actualización de los repositorios del sistema operativo e instalación de docker.
+
+`sudo apt-get update sudo apt-get install docker-ce docker-ce-cli containerd.io docker-compose-plugin`
+
+Habilitación del servicio de docker.
+
+`sudo systemctl enable docker sudo systemctl start docker`
+
 # 1.3. Laboratorio ECS
 ## AWS ECR
 A continuación se describirán los pasos necesarios para insertar una imagen de contenedor en Amazon ECR por primera vez utilizando la CLI de Docker y la AWS CLI.
