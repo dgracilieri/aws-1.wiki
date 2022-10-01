@@ -119,7 +119,16 @@ network:
 * Nota. Al crear la máquina virtual debe tener como mínimo 2 core cpu y la configuración de red en adaptador puente.
 * [Descarga Virtualbox](https://www.virtualbox.org)
 [Instalacion Ubuntu Server](https://www.youtube.com/watch?v=Rfpas4n_0DE)
+* Instalación de Docker.
+Desinstalación de versiones antiguas de docker del sistema operativo.
+`sudo apt-get remove docker docker-engine docker.io containerd runc`
+Actualización de los repositorios del sistema operativo e instalación de dependencias necesarias.
+`sudo apt-get remove docker docker-engine docker.io containerd runc
 
+- Actualización de los repositorios del sistema operativo e instalación de dependencias necesarias.
+
+sudo apt-get update 
+sudo apt-get install ca-certificates curl gnupg lsb-release`
 # 1.3. Laboratorio ECS
 ## AWS ECR
 A continuación se describirán los pasos necesarios para insertar una imagen de contenedor en Amazon ECR por primera vez utilizando la CLI de Docker y la AWS CLI.
