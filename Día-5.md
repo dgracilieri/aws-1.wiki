@@ -1,7 +1,6 @@
 #  Día 5
 # 1.1. Docker 
 
-# 1.1. Pre requisitos
 ## Descargar una imagen
 docker pull
 
@@ -150,8 +149,7 @@ volume:
 network:
 
 
-
-
+# 1.2. AWS ECR
 A continuación se describirán los pasos necesarios para insertar una imagen de contenedor en Amazon ECR por primera vez utilizando la CLI de Docker y la AWS CLI.
 
 Para mayor información pueden consultar este [link](https://docs.aws.amazon.com/es_es/AmazonECR/latest/userguide/getting-started-cli.html)
