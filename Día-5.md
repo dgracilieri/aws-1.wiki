@@ -113,12 +113,14 @@ version:
 services:
 volume:
 network:
-# 1.2. AWS ECR
+# 1.2 Laboratorio Kubernetes
+# 1.3. Laboratorio ECS
+## AWS ECR
 A continuación se describirán los pasos necesarios para insertar una imagen de contenedor en Amazon ECR por primera vez utilizando la CLI de Docker y la AWS CLI.
 
 Para mayor información pueden consultar este [link](https://docs.aws.amazon.com/es_es/AmazonECR/latest/userguide/getting-started-cli.html)
 
-## 1.2. Crear Imagen Docker
+##  Crear Imagen Docker
  
 ### Instalación Cliente AWS CLI
 
@@ -162,7 +164,7 @@ Editar el archivo `vi Dockerfile`
 * Cree la imagen `docker build -t hello-world .`
 * Ejecute docker images para comprobar que la imagen se haya creado correctamente.  `docker images --filter reference=hello-world`
 * Ejecute la imagen `docker run -t -i -p 80:80 hello-world`
-
+# 1.2 Laboratorio Kubernetes
 ### 1.3. Crear repositorio ECR
 
 [Video Crear repositorio ECR](https://youtu.be/xm7CsKQpg6Q)
