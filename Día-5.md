@@ -114,6 +114,12 @@ services:
 volume:
 network:
 # 1.2 Laboratorio Kubernetes
+## Instalación de VM con un sistema operativo Ubuntu Server.
+* Descarga [Descarga](https://releases.ubuntu.com/22.04.1/ubuntu-22.04.1-live-server-amd64.iso?_ga=2.152062846.690437659.1664647910-1020373922.1664647910)
+* Nota. Al crear la máquina virtual debe tener como mínimo 2 core cpu y la configuración de red en adaptador puente.
+* [Descarga Virtualbox](https://www.virtualbox.org)
+[Instalacion Ubuntu Server](https://www.youtube.com/watch?v=Rfpas4n_0DE)
+
 # 1.3. Laboratorio ECS
 ## AWS ECR
 A continuación se describirán los pasos necesarios para insertar una imagen de contenedor en Amazon ECR por primera vez utilizando la CLI de Docker y la AWS CLI.
