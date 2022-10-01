@@ -1,6 +1,58 @@
 #  Día 5
 # 1.1. Laboratorio Docker 
 
+## Instalación de VM con un sistema operativo Ubuntu Server.
+* Descarga [Descarga](https://releases.ubuntu.com/22.04.1/ubuntu-22.04.1-live-server-amd64.iso?_ga=2.152062846.690437659.1664647910-1020373922.1664647910)
+* Nota. Al crear la máquina virtual debe tener como mínimo 2 core cpu y la configuración de red en adaptador puente.
+* [Descarga Virtualbox](https://www.virtualbox.org)
+[Instalacion Ubuntu Server](https://www.youtube.com/watch?v=Rfpas4n_0DE)
+* Instalación de Docker.
+Desinstalación de versiones antiguas de docker del sistema operativo.
+
+`sudo apt-get remove docker docker-engine docker.io containerd runc`
+
+Actualización de los repositorios del sistema operativo e instalación de dependencias necesarias.
+
+`sudo apt-get remove docker`
+
+`docker-engine docker.io containerd runc`
+
+Actualización de los repositorios del sistema operativo e instalación de dependencias necesarias.
+
+`sudo apt-get update` 
+
+`sudo apt-get install ca-certificates`
+
+`curl gnupg lsb-release`
+
+Agregamos la Key del repositorio de docker para ubuntu.
+
+`sudo mkdir -p /etc/apt/keyrings`
+
+`curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg`
+
+`--dearmor -o /etc/apt/keyrings/docker.gpg`
+
+Agregamos el repositorio.
+
+`echo \ "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
+
+$(lsb_release -cs) stable" | sudo tee`
+
+`/etc/apt/sources.list.d/docker.list > /dev/null`
+
+Actualización de los repositorios del sistema operativo e instalación de docker.
+
+`sudo apt-get update` 
+
+`sudo apt-get install docker-ce docker-ce-cli containerd.io docker-compose-plugin`
+
+Habilitación del servicio de docker.
+
+`sudo systemctl enable docker` 
+
+`sudo systemctl start docker`
+## Comandos Básicos
 ## Descargar una imagen
 docker pull
 ##  Compilar imagen a partir del Dockerfile.
@@ -113,49 +165,9 @@ version:
 services:
 volume:
 network:
+
+
 # 1.2 Laboratorio Kubernetes
-## Instalación de VM con un sistema operativo Ubuntu Server.
-* Descarga [Descarga](https://releases.ubuntu.com/22.04.1/ubuntu-22.04.1-live-server-amd64.iso?_ga=2.152062846.690437659.1664647910-1020373922.1664647910)
-* Nota. Al crear la máquina virtual debe tener como mínimo 2 core cpu y la configuración de red en adaptador puente.
-* [Descarga Virtualbox](https://www.virtualbox.org)
-[Instalacion Ubuntu Server](https://www.youtube.com/watch?v=Rfpas4n_0DE)
-* Instalación de Docker.
-Desinstalación de versiones antiguas de docker del sistema operativo.
-
-`sudo apt-get remove docker docker-engine docker.io containerd runc`
-
-Actualización de los repositorios del sistema operativo e instalación de dependencias necesarias.
-
-`sudo apt-get remove docker`
-
-`docker-engine docker.io containerd runc`
-
-Actualización de los repositorios del sistema operativo e instalación de dependencias necesarias.
-
-`sudo apt-get update` 
-`sudo apt-get install ca-certificates curl gnupg lsb-release`
-
-Agregamos la Key del repositorio de docker para ubuntu.
-
-`sudo mkdir -p /etc/apt/keyrings curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg
-
---dearmor -o /etc/apt/keyrings/docker.gpg`
-
-Agregamos el repositorio.
-
-`echo \ "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
-
-$(lsb_release -cs) stable" | sudo tee
-
-/etc/apt/sources.list.d/docker.list > /dev/null`
-
-Actualización de los repositorios del sistema operativo e instalación de docker.
-
-`sudo apt-get update sudo apt-get install docker-ce docker-ce-cli containerd.io docker-compose-plugin`
-
-Habilitación del servicio de docker.
-
-`sudo systemctl enable docker sudo systemctl start docker`
 
 # 1.3. Laboratorio ECS
 ## AWS ECR
