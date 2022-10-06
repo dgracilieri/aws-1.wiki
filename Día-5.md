@@ -21,17 +21,14 @@ Actualización de los repositorios del sistema operativo e instalación de depen
 
 `sudo apt-get update` 
 
-`sudo apt-get install ca-certificates`
-
-`curl gnupg lsb-release`
+`apt-get install ca-certificates curl gnupg lsb-release`
 
 Agregamos la Key del repositorio de docker para ubuntu.
 
 `sudo mkdir -p /etc/apt/keyrings`
 
-`curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg`
+`curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg`
 
-`--dearmor -o /etc/apt/keyrings/docker.gpg`
 
 Agregamos el repositorio.
 
