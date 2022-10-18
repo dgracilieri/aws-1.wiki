@@ -313,6 +313,9 @@ network:
 ### Eliminar el cluster de minikube
 `minikube delete`
 
+## Lab Minikube
+[lab](https://kubernetes.io/es/docs/tutorials/hello-minikube/)
+
 # 1.3. Laboratorio ECS
 ## AWS ECR
 A continuación se describirán los pasos necesarios para insertar una imagen de contenedor en Amazon ECR por primera vez utilizando la CLI de Docker y la AWS CLI.
