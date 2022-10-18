@@ -265,6 +265,54 @@ network:
 
 # 1.2 Laboratorio Kubernetes
 
+# Tool Kubernetes
+
+##  Descarga del binario
+`curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"`
+
+## Instalación
+`sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl`
+
+## Validación  de la instalación
+`kubectl version --client`
+[Más información](https://kubernetes.io/docs/tasks/tools)
+
+# Instalación MiniKube
+
+## Descargamos el binario de minikube
+`curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux -amd64`
+
+## Realizamos la instalación del binario de minikube
+`sudo install minikube-linux-amd64 /usr/local/bin/minikube`
+
+## Ver estado del minikube
+`minikube status`
+
+## Configuramos el drive de minikube con docker
+`minikube config set driver docker`
+
+## Agregar al usuario al grupo docker para poder ejecutar minikube
+`sudo usermod -aG docker $USER && newgrp docker`
+
+## Iniciar el minikube con drive docker
+`minikube start`
+
+[Más información](https://kubernetes.io/docs/tasks/tools,https://minikube.sigs.k8s.io/docs/drivers/docker)
+
+## Comandos básicos minikube
+
+### Estado del cluster de minikube
+`minikube status`
+
+### Iniciar el cluster de minikube
+`minikube start`
+
+### Detener el cluster de minikube
+`minikube stop`
+
+### Eliminar el cluster de minikube
+`minikube delete`
+
 # 1.3. Laboratorio ECS
 ## AWS ECR
 A continuación se describirán los pasos necesarios para insertar una imagen de contenedor en Amazon ECR por primera vez utilizando la CLI de Docker y la AWS CLI.
