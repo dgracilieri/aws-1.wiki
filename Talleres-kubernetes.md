@@ -2,8 +2,14 @@
 
 Para el tutorial voy a usar de ejemplo una aplicación propia de gestión de catálogos de cursos que desarrollé para probar un pequeño framework que implementé. La tengo alojada en GitHub y se puede obtener con:
 
-## 1 Aplicación utilizada `git clone https://github.com/diyipol/framework.git`
-## 2 Creación del despliegue con la base de datos `minikube start --cpus 4 --memory 7680`
+## 1 Aplicación utilizada 
+
+`git clone https://github.com/diyipol/framework.git`
+
+## 2 Creación del despliegue con la base de datos
+
+`minikube start --cpus 4 --memory 7680`
+
 Una vez que tengamos minikube arrancado vamos a crear el PersistentVolume con el PersistentVolumeClaim al que se conectará la base de datos. Para no perder la información cada vez que paremos minikube, debemos crear el volumen en alguno de los siguientes directorios:
 * /data
 * /var/lib/minikube
