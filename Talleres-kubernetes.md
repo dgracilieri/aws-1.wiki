@@ -17,32 +17,31 @@ Una vez que tengamos minikube arrancado vamos a crear el PersistentVolume con el
 
 Creamos catalogocursos-mysql-pv.yaml
 
-`kind: PersistentVolume
-apiVersion: v1
-metadata:
-  name: catalogocursos-mysql-pv-volume
-  labels:
-    type: local
-spec:
-  storageClassName: manual
-  capacity:
-    storage: 5Gi
-  accessModes:
-    - ReadWriteOnce
-  hostPath:
-    path: "/data/catalogocursos-mysql-pv"`
-`---
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: catalogocursos-mysql-pv-claim
-spec:
-  storageClassName: manual
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 5Gi`
+`kind: PersistentVolume`
+ `apiVersion: v1`
+ `metadata:``
+   `name: catalogocursos-mysql-pv-volume`
+   `labels:`
+     `type: local``
+ `spec:`
+   `storageClassName: manual`
+   `capacity:`
+     `storage: 5Gi`
+   `accessModes:`
+     `- ReadWriteOnce`
+   `hostPath: path: "/data/catalogocursos-mysql-pv"`
+`---`
+ `apiVersion: v1`
+ `kind: PersistentVolumeClaim`
+ `metadata:`
+   `name: catalogocursos-mysql-pv-claim`
+ `spec:`
+   `storageClassName: manual`
+   `accessModes:`
+     `- ReadWriteOnce`
+   `resources:`
+     `requests:`
+       `storage: 5Gi`
 
 ## 3 Seguidamente desplegamos en kubernetes:
 `kubectl create -f catalogocursos-mysql-pv.yaml`
