@@ -24,8 +24,8 @@ spec:
   accessModes:
     - ReadWriteOnce
   hostPath:
-    path: "/data/catalogocursos-mysql-pv"
----
+    path: "/data/catalogocursos-mysql-pv"`
+`---
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
