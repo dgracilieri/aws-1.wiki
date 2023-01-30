@@ -172,15 +172,27 @@
 ### Introduccion infraestructura
 
 [ Infraestructura ] (https://www.youtube.com/watch?v=oRjgvc31_iw)
+
 [ Redes Basico ] (https://www.youtube.com/watch?v=PrTQaVyew3c)
+
 [ Topologias de redes ] (https://www.youtube.com/watch?v=Y2L_7ewQteI)
+
 [ Redes lan , Wan y Man ] (https://www.youtube.com/watch?v=6C09bIBwWWw)
+
 [ Subneteo ] (https://www.youtube.com/watch?v=LGAMisvrnlw&list=PL-Ml_Z_JW-XvN-lRknroVzL1kKL924dXm)
+
 [ alamcenamiento SAN ] (https://www.youtube.com/watch?v=tWo825XSnVA)
+
 [ Lun ] (https://www.youtube.com/watch?v=i0HoDtM-yIQ)
+
 [ Redes SAN ] (https://www.youtube.com/watch?v=IYiqMkBS3aQ)
+
 [ Raid ] (https://www.youtube.com/watch?v=MZfRxjEGRj4)
+
 [ Linux Basico ] (https://www.youtube.com/watch?v=wUjt1qLs3rU&list=PLG1hKOHdoXktPkbN_sxqr1fLqDle8wnOh)
+
 [ Comandos Basicos ] (https://www.youtube.com/watch?v=0BA4k3jweaE)
+
 [ Bash Basico ] (https://www.youtube.com/watch?v=4_ub6614dwY&t=2s)
+
 [ Power Shell ] (https://www.youtube.com/watch?v=YwGIXXqLDkM&list=PLn98b7UTDjb1h5_LCHXyeJR8nrPeTaSBM)
